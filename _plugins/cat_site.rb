@@ -28,7 +28,7 @@ module WooaCatSite
       path = File.join(site.source, '_data_src/parks.json')
       return unless File.exist?(path)
 
-      lots = (1..3).reduce({}) { |h, n| h.merge(WooaCat.lot_index(site.source, "_rawdata/page#{n}.json")) }
+      lots = WooaCat.lot_index(site.source, '_lot/parks.json')
       rows = JSON.parse(File.read(path, encoding: 'utf-8')).reject { |r| r['slug'].to_s.empty? }
       items = rows.map do |r|
         facility = %w[sportFacility playFacility convFacility cultureFacility etcFacility].flat_map { |k| Array(r[k]) }
